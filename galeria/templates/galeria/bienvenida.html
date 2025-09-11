@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comida Chilena Casera</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+        .contenedor {
+            max-width: 800px;
+            margin: 60px auto;
+            text-align: center;
+            background-color: #fff8f0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contenedor h1 {
+            color: #a94438;
+            margin-bottom: 20px;
+        }
+
+        .contenedor p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .botones a, .botones form button {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 20px;
+            background-color: #a94438;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .botones a:hover, .botones form button:hover {
+            background-color: #922f24;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Comida Chilena Casera</h1>
+        <p>Este sitio celebra la cocina tradicional chilena con una galería de platos típicos, recetas caseras y sabores auténticos. ¡Explora, aprende y disfruta!</p>
+
+        <div class="botones">
+            {% if user.is_authenticated %}
+                <p>Bienvenido, {{ user.first_name|default:user.username }} 👋</p>
+                <a href="{% url 'inicio' %}">Ver catálogo</a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'register' %}">Registrarse</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

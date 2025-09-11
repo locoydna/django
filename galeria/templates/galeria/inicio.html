@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comida Chilena Casera</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Catálogo de Platos Típicos</h1>
+    </header>
+
+    {% if user.is_authenticated %}
+        <div class="usuario-bar" style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; margin: 10px 20px;">
+            <span style="font-weight: bold;">
+                Bienvenido,
+                {% if user.first_name or user.last_name %}
+                    {{ user.first_name }} {{ user.last_name }}
+                {% else %}
+                    {{ user.username }}
+                {% endif %}
+            </span>
+            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="background:none; border:none; color:#a94438; font-weight:bold; cursor:pointer;">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+    {% endif %}
+
+    <main>
+        {% if platos %}
+            <div class="galeria">
+                {% for plato in platos %}
+                    <div class="plato">
+                        <div class="info">
+                            <h2>
+                                <a href="{% url 'detalle_plato' plato.id %}" style="color: #a94438; text-decoration: none;">
+                                    {{ plato.nombre }}
+                                </a>
+                            </h2>
+                            <span class="precio">${{ plato.precio }}</span>
+                        </div>
+                        <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}">
+                        <p>{{ plato.descripcion }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align:center; margin-top: 50px; font-size: 1.2em;">
+                No hay platos registrados aún. ¡Agrega uno desde el panel de administración!
+            </p>
+        {% endif %}
+    </main>
+
+    <footer style="margin-top: 60px; padding: 20px; background-color: #f8f0e3; border-top: 1px solid #d4bfa3; text-align: center; font-size: 0.9em;">
+        <p><strong>Comida Chilena Casera</strong></p>
+        <p>📍 Calle Inventada 1234, San Miguel, Santiago</p>
+        <p>📧 contacto@comidachilena.cl</p>
+        <p>📞 +56 9 8765 4321</p>
+        <p style="margin-top: 10px;">© 2025 Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

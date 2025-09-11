@@ -1,0 +1,77 @@
+.usuario-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #fdf6ec;
+    font-size: 1em;
+    border-bottom: 1px solid #d8c3a5;
+}
+
+.usuario-bar span {
+    margin-right: 15px;
+    color: #3e2f1c;
+    font-weight: bold;
+}
+
+.usuario-bar a {
+    background-color: #a94438;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+}   
+
+.usuario-bar a:hover {
+    background-color: #922f24;
+}
+.plato img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 1px 1px 6px rgba(0,0,0,0.1);
+}
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.plato {
+    width: 280px;
+    background-color: #fff8f0;
+    border: 1px solid #d8c3a5;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.plato:hover {
+    transform: scale(1.02);
+}
+
+.plato .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.plato h2 {
+    font-size: 1.1em;
+    margin: 0;
+    color: #a94438;
+}
+
+.plato .precio {
+    font-weight: bold;
+    color: #3e2f1c;
+}

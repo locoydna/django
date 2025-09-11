@@ -1,0 +1,12 @@
+from django.urls import path
+from django.contrib.auth import views as auth_views
+from . import views
+
+urlpatterns = [
+    path('', views.bienvenida, name='bienvenida'),
+    path('inicio/', views.inicio, name='inicio'),
+    path('login/', auth_views.LoginView.as_view(template_name='galeria/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='bienvenida'), name='logout'),
+    path('register/', views.register, name='register'),
+    path('plato/<int:plato_id>/', views.detalle_plato, name='detalle_plato'),
+]

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ plato.nombre }}</title>
+</head>
+<body>
+    <h1>{{ plato.nombre }}</h1>
+    <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}" style="max-width: 400px;">
+    <p>{{ plato.descripcion }}</p>
+    <p><strong>Precio:</strong> ${{ plato.precio }}</p>
+    <a href="{% url 'inicio' %}">← Volver al catálogo</a>
+</body>
+</html>

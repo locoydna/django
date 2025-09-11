@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ plato.nombre }}</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <style>
+        .detalle-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #fff8f0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .detalle-container img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detalle-container h1 {
+            color: #a94438;
+            margin-bottom: 10px;
+        }
+
+        .detalle-container p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .detalle-container .precio {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #a94438;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #a94438;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="detalle-container">
+        <h1>{{ plato.nombre }}</h1>
+        <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}">
+        <p>{{ plato.descripcion }}</p>
+        <p class="precio">Precio: ${{ plato.precio }}</p>
+        <a href="/" class="volver">← Volver al catálogo</a>
+    </div>
+</body>
+</html>
